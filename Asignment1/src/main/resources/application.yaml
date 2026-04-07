@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/asignment
+    username: postgres
+    password: '160203'
+    driver-class-name: org.postgresql.Driver
+
+
+  liquibase:
+    enabled: false
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Phải trùng issuer trong JWT (iss) — cùng host/port/realm với token Keycloak của bạn
+          issuer-uri: http://localhost:8180/realms/master
+idp:
+  url: http://localhost:8180
+  realm: master
+  client-id: asignment-client
+  client-secret: "wgq9Wq869w6Rdlw80bi5bSTfBfpv0Snc"
+  admin-realm: master
+  admin-client-id: asignment-client
+  admin-client-secret: "wgq9Wq869w6Rdlw80bi5bSTfBfpv0Snc"
+app:
+  frontend-url: http://localhost:4200
+server:
+  port: 8080
+
